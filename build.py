@@ -41,8 +41,8 @@ def shell(fname, title, desc, body):
 <nav><div class="wrap">
   <a class="logo" href="index.html" aria-label="GoEB5 home"><img src="img/logo-mark.png" alt="GoEB5 — U.S. Investor Visa Program"></a>
   <button class="menu" type="button" aria-expanded="false" aria-controls="links">Menu</button>
-  <div class="links" id="links">{links}<a href="portal.html" class="mob">Investor login</a></div>
-  <div class="navbtns"><a class="btn sm navy" href="portal.html">Investor login</a><a class="btn sm cta" href="contact.html">Book consultation</a></div>
+  <div class="links" id="links">{links}<a href="apply.html" class="mob">Apply online</a><a href="portal.html" class="mob">Investor login</a></div>
+  <div class="navbtns"><a class="btn sm navy" href="portal.html">Investor login</a><a class="btn sm ghost" href="contact.html">Book consultation</a><a class="btn sm cta" href="apply.html">Apply online</a></div>
 </div></nav>
 <main>
 {body}
@@ -52,7 +52,7 @@ def shell(fname, title, desc, body):
     <div><a class="flogo" href="index.html"><img src="img/logo.png" alt="GoEB5 — Invest, create jobs, live in USA"></a><p style="opacity:.8;margin-top:14px">EB-5 investment advisory for families in India and worldwide. Powered by Unite Group Inc., USA.</p><p style="opacity:.8">India desk: Hyderabad, Telangana<br>US head office: 244 Fifth Avenue, Suite #1849, New York, NY 10001<br>info@goeb5.in</p><strong>Follow us</strong>{follow_icons()}</div>
     <div><strong>Program</strong><a href="eb5-program.html">EB-5 Program</a><a href="process.html">Process</a><a href="why-usa.html">Why USA</a><a href="faq.html">FAQ &amp; Resources</a></div>
     <div><strong>Invest</strong><a href="texas-solar.html">Texas Solar Project</a><a href="opportunities.html">Investments</a><a href="gallery.html">Gallery</a><a href="portal.html">Investor portal</a></div>
-    <div><strong>Company</strong><a href="about.html">About Unite Group</a><a href="partners.html">Partners &amp; Advisors</a><a href="news.html">News &amp; Insights</a><a href="connect.html">Social &amp; Connect</a><a href="contact.html">Contact / Apply</a></div>
+    <div><strong>Company</strong><a href="about.html">About Unite Group</a><a href="partners.html">Partners &amp; Advisors</a><a href="news.html">News &amp; Insights</a><a href="connect.html">Social &amp; Connect</a><a href="contact.html">Contact</a><a href="apply.html">Apply online</a></div>
     <div><strong>Legal</strong><a href="privacy.html">Privacy Policy</a><a href="terms.html">Terms of Use</a><a href="disclaimer.html">Investment Disclaimer</a><a href="sitemap.html">Sitemap</a></div>
   </div>
   <p class="disc">GoEB5 is not a law firm and does not give legal, tax or investment advice. Information on this site is general and not an offer to sell or a solicitation to buy securities; offers are made only through a project's private placement memorandum to qualified investors. EB-5 investments are at risk and may lose value; returns and immigration approvals are not guaranteed. Immigration outcomes are decided solely by USCIS and the US Department of State. Projects marked "under evaluation" have not been verified for EB-5 eligibility, TEA designation or regional-center sponsorship. Consult independent immigration counsel and financial advisors. © 2026 GoEB5 · goeb5.in<br><span class="credit">Photography: Unsplash (Unsplash License).</span></p>
@@ -83,7 +83,7 @@ def cards(items, cls='cards'):
     if cls=='cards' and len(items)==4: cls='cards four'
     return f'<div class="{cls}">' + ''.join(f'<div class="card">{ico(I[i])}<h3>{h}</h3><p>{p}</p></div>' for i,h,p in items) + '</div>'
 
-CTA = '''<section class="band cta-band"><div class="wrap"><h2>Ready to explore your path to a US green card?</h2><p class="lede">Speak with our India desk about the Texas solar opportunity, the EB-5 process and your family's eligibility.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="contact.html">Book a free consultation</a><a class="btn ghost" href="texas-solar.html">Explore the Texas project</a></div></div></section>'''
+CTA = '''<section class="band cta-band"><div class="wrap"><h2>Ready to explore your path to a US green card?</h2><p class="lede">Speak with our India desk about the Texas solar opportunity, the EB-5 process and your family's eligibility.</p><div style="display:flex;gap:10px;justify-content:center;flex-wrap:wrap"><a class="btn" href="apply.html">Apply online</a><a class="btn ghost" href="contact.html">Book a free consultation</a></div></div></section>'''
 
 pages = {}
 
@@ -342,6 +342,7 @@ pages['contact.html'] = ('Contact / Apply','Book an EB-5 consultation and prequa
   <button class="btn" type="submit" style="width:100%;margin-top:12px">Confirm consultation</button><div class="ok"></div>
  </form>
  <div><h2>Other ways to reach us</h2>
+  <div class="lock"><div><b>Ready to apply?</b><br><span>Complete the full <a href="apply.html">online application</a> — about 15 minutes.</span></div></div>
   <div class="lock"><div><b>Email</b><br><span>info@goeb5.in</span></div></div>
   <div class="lock"><div><b>India desk</b><br><span>Hyderabad, Telangana · Mon–Sat, 10am–7pm IST</span></div></div>
   <div class="lock"><div><b>US head office</b><br><span>Unite Group, Inc., 244 Fifth Avenue, Suite #1849, New York, NY 10001</span></div></div>
@@ -391,8 +392,81 @@ legal('disclaimer.html','Investment Disclaimer','hero','Important information ab
  ('Illustrative content',['Some project cards are illustrative examples for layout. Final terms appear only in a private placement memorandum.']),
  ('Securities law',['Offerings are made only through lawful channels and formal documentation. Read the SEC investor alert on EB-5 offerings before investing.'])])
 
+# ---------- ONLINE APPLICATION ----------
+def fld(id, label, typ='text', req=True, extra=''):
+    r = ' required' if req else ''
+    lab = label + ('' if req else ' <span class="opt">(optional)</span>')
+    if typ == 'textarea': inp = f'<textarea id="{id}" name="{id}" rows="3"{r}{extra}></textarea>'
+    elif typ.startswith('select:'): inp = f'<select id="{id}" name="{id}"{r}{extra}><option value="">Select…</option>' + ''.join(f'<option>{o}</option>' for o in typ[7:].split('|')) + '</select>'
+    elif typ == 'country': inp = f'<select id="{id}" name="{id}" class="country"{r}{extra}></select>'
+    else: inp = f'<input id="{id}" name="{id}" type="{typ}"{r}{extra}>'
+    return f'<div><label for="{id}">{lab}</label>{inp}</div>'
+def row(*f): return '<div class="row2">' + ''.join(f) + '</div>'
+STEPS = ['Applicant','Passport & status','Family','Investment','Source of funds','Documents','Review & submit']
+app_steps = [
+ # 1 applicant
+ '<h2>Principal applicant</h2><p class="note">Enter your name exactly as it appears in your passport.</p>'
+ + row(fld('a_first','First / given name',extra=' autocomplete="given-name"'), fld('a_last','Last / family name',extra=' autocomplete="family-name"'))
+ + row(fld('a_dob','Date of birth','date'), fld('a_gender','Gender','select:Female|Male|Other / prefer not to say'))
+ + row(fld('a_cob','Country of birth','country'), fld('a_cit','Country of citizenship','country'))
+ + row(fld('a_email','Email','email',extra=' autocomplete="email"'), fld('a_phone','Phone / WhatsApp','tel',extra=' autocomplete="tel"'))
+ + fld('a_addr','Residential address','textarea',extra=' autocomplete="street-address"')
+ + row(fld('a_res','Country of residence','country'), fld('a_occ','Occupation'))
+ + row(fld('a_marital','Marital status','select:Single|Married|Divorced|Widowed'), fld('a_lang','Preferred language','select:English|Hindi|Telugu')),
+ # 2 passport & status
+ '<h2>Passport &amp; immigration status</h2>'
+ + row(fld('p_no','Passport number'), fld('p_country','Issuing country','country'))
+ + row(fld('p_issue','Issue date','date'), fld('p_exp','Expiry date','date'))
+ + row(fld('p_inus','Are you currently in the US?','select:No|Yes — H-1B|Yes — F-1 / OPT|Yes — L-1|Yes — other status'), fld('p_status_exp','Current US status expiry','date',req=False))
+ + row(fld('p_denied','Any prior US visa refusal or immigration violation?','select:No|Yes'), fld('p_crim','Any criminal record in any country?','select:No|Yes'))
+ + fld('p_explain','If you answered yes to either question, explain briefly','textarea',req=False)
+ + fld('p_process','Preferred processing route','select:Consular processing at a US embassy / consulate|Adjustment of status inside the US|Not sure — advise me'),
+ # 3 family
+ '<h2>Family members applying with you</h2><p class="lede">Your spouse and unmarried children under 21 can receive green cards with you.</p><div id="fam"></div><button type="button" class="btn ghost" id="addfam">+ Add family member</button><p class="note" style="margin-top:12px">Leave this empty if you are applying alone. A child turning 21 before approval may still qualify under the Child Status Protection Act; counsel will confirm.</p>',
+ # 4 investment
+ '<h2>Investment preferences</h2>'
+ + row(fld('i_project','Project of interest','select:Unite Texas Solar — McAllen area|Other solar projects|Infrastructure projects|Not sure — advise me'), fld('i_type','Investment route','select:Regional center (indirect)|Direct investment|Not sure'))
+ + row(fld('i_amt','Intended investment (USD)','select:$800,000 (TEA / infrastructure)|$1,050,000 (standard)|Updated 2027 amount|Not sure'), fld('i_ready','Funds availability','select:Available now|Within 6 months|6–12 months|More than 12 months'))
+ + row(fld('i_timeline','Target filing timeline','select:Before 1 Jan 2027|During 2027|Flexible'), fld('i_ref','How did you hear about us?','select:Search|Social media|Friend or family|Migration agent / CA|Event or seminar|Other',req=False))
+ + fld('i_agent','Referring agent or attorney (if any)',req=False),
+ # 5 source of funds
+ '<h2>Source of funds</h2><p class="lede">USCIS requires a documented, lawful path for every dollar invested. Tick all sources that apply.</p>'
+ + '<fieldset class="checks" id="sof"><legend class="sr">Sources of funds</legend>' + ''.join(f'<label><input type="checkbox" name="s_src" value="{s}"> {s}</label>' for s in ['Salary / employment savings','Business income or profits','Sale of property','Sale of shares / investments','Gift from family','Loan secured against own assets','Inheritance','Other']) + '</fieldset>'
+ + row(fld('s_networth','Approximate family net worth (USD)','select:Under $1.5M|$1.5M – $3M|$3M – $5M|Over $5M'), fld('s_remit','Remittance route','select:LRS (India) — individual|LRS — multiple family members|Funds already outside India|Not sure'))
+ + fld('s_desc','Describe how the funds were earned','textarea'),
+ # 6 documents
+ '<h2>Supporting documents</h2><p class="lede">Upload what you have now — PDF or images. You can send the rest later through your advisor.</p>'
+ + ''.join(f'<div class="up"><label for="{i}">{t}</label><input id="{i}" name="{i}" type="file" accept=".pdf,image/*"{" multiple" if m else ""}><span class="note">{n}</span></div>' for i,t,n,m in [
+   ('d_pass','Passport (bio page)','Principal applicant; family copies can be added later.',0),
+   ('d_photo','Passport-style photo','White background, taken within the last 6 months.',0),
+   ('d_itr','Income tax returns','Last 5 years, if available.',1),
+   ('d_bank','Bank statements','Accounts that will fund the investment.',1),
+   ('d_sof','Source-of-funds evidence','Sale deeds, gift deeds, loan papers, business financials.',1),
+   ('d_civil','Marriage / birth certificates','For each family member applying.',1)])
+ + '<p class="note">Files stay on your device in this preview. Maximum 10 MB per file.</p>',
+ # 7 review
+ '<h2>Review &amp; submit</h2><div id="review" class="review"></div>'
+ + '<label class="tick"><input type="checkbox" id="c_true" required> I confirm the information I have provided is true and complete to the best of my knowledge.</label>'
+ + '<label class="tick"><input type="checkbox" id="c_risk" required> I understand EB-5 capital is at risk, returns and immigration approval are not guaranteed, and this application is not an offer to buy securities.</label>'
+ + '<label class="tick"><input type="checkbox" id="c_contact" required> I agree to be contacted by call, WhatsApp or email and to the <a href="privacy.html">Privacy Policy</a>.</label>'
+ + row(fld('c_sign','Type your full name as signature'), fld('c_date','Date','date')),
+]
+app_form = ('<form id="appform" class="panel app" novalidate>'
+ + '<ol class="prog" aria-label="Application steps">' + ''.join(f'<li data-i="{i}"><span>{i+1}</span><em>{s}</em></li>' for i,s in enumerate(STEPS)) + '</ol>'
+ + ''.join(f'<fieldset class="step" data-step="{i}"{"" if i==0 else " hidden"}><legend class="sr">Step {i+1}: {STEPS[i]}</legend>{s}</fieldset>' for i,s in enumerate(app_steps))
+ + '<div class="ok" role="status" aria-live="polite"></div>'
+ + '<div class="appnav"><button type="button" class="btn ghost" id="aprev" hidden>Back</button><span class="note" id="asaved"></span><button type="button" class="btn" id="anext">Continue</button><button type="submit" class="btn" id="asub" hidden>Submit application</button></div>'
+ + '</form>')
+pages['apply.html'] = ('Online Application','Apply online for the GoEB5 EB-5 investor program — applicant, family, investment and source-of-funds details.', phead('plane','Apply online','EB-5 online application','Seven short steps, about 15 minutes. Your progress saves on this device, so you can come back and finish later.') + f'''
+<section class="band"><div class="wrap appwrap">
+ {app_form}
+ <aside><div class="panel"><h3>What happens next</h3><ol class="lede" style="padding-left:20px;font-size:15px"><li>An advisor reviews your application within 2 working days.</li><li>We schedule a consultation to discuss projects and your source of funds.</li><li>Independent immigration counsel confirms eligibility before any investment.</li></ol></div>
+ <div class="warn" style="margin-top:16px">Submitting this form does not commit you to invest and is not a USCIS filing. No investment is accepted until offering documents are final.</div>
+ <p class="note" style="margin-top:16px">Prefer to talk first? <a href="contact.html">Book a consultation</a>.</p></aside>
+</div></section>''')
+
 # ---------- SITEMAP ----------
-allp=[('index.html','Home')]+NAV[1:]+[('portal.html','Investor Portal'),('news.html','News & Insights'),('connect.html','Social & Connect'),('privacy.html','Privacy Policy'),('terms.html','Terms of Use'),('disclaimer.html','Investment Disclaimer')]
+allp=[('index.html','Home')]+NAV[1:]+[('portal.html','Investor Portal'),('news.html','News & Insights'),('connect.html','Social & Connect'),('apply.html','Online Application'),('privacy.html','Privacy Policy'),('terms.html','Terms of Use'),('disclaimer.html','Investment Disclaimer')]
 pages['sitemap.html']=('Sitemap','All pages on goeb5.in.', phead('countries','Sitemap','Sitemap','Every page on goeb5.in.') + '<section class="band"><div class="wrap"><div class="res-links">' + ''.join(f'<a href="{h}">{t}<span>{h}</span></a>' for h,t in allp) + '</div></div></section>')
 
 for f,(t,d,b) in pages.items():

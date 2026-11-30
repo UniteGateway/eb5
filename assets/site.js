@@ -62,6 +62,68 @@ if(sl){const di=$('#bdate');const t=new Date();t.setDate(t.getDate()+1);di.min=t
  const S=['10:00','11:00','12:00','14:30','15:30','16:30','18:00'];sl.innerHTML=S.map(s=>`<button type="button" data-s="${s}" aria-pressed="false">${s} IST</button>`).join('');
  sl.onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;$$('[data-s]').forEach(x=>x.setAttribute('aria-pressed',x==b));$('#btime').value=b.dataset.s}}
 
+
+/* online application — multi-step, saves a draft on this device; no data leaves the browser until a backend is connected */
+const af=$('#appform');
+if(af){const steps=$$('.step'),pr=$$('.prog li'),N=steps.length,KEY='goeb5app';let cur=0;
+ const fam=$('#fam');let fn=0;
+ const addFam=(d={})=>{const k=fn++;const el=document.createElement('div');el.className='fam';el.dataset.k=k;
+  el.innerHTML=`<h3>Family member</h3><button type="button" class="rm" aria-label="Remove family member">Remove</button>
+  <div class="row2"><div><label for="f${k}_rel">Relationship</label><select id="f${k}_rel" name="f${k}_rel" required><option value="">Select…</option><option>Spouse</option><option>Child (unmarried, under 21)</option></select></div><div><label for="f${k}_dob">Date of birth</label><input id="f${k}_dob" name="f${k}_dob" type="date" required></div></div>
+  <div class="row2"><div><label for="f${k}_first">First / given name</label><input id="f${k}_first" name="f${k}_first" required></div><div><label for="f${k}_last">Last / family name</label><input id="f${k}_last" name="f${k}_last" required></div></div>
+  <div class="row2"><div><label for="f${k}_pp">Passport number <span class="opt">(optional)</span></label><input id="f${k}_pp" name="f${k}_pp"></div><div><label for="f${k}_cob">Country of birth</label><select id="f${k}_cob" name="f${k}_cob" class="country" required>${$('#a_cob').innerHTML}</select></div></div>`;
+  fam.appendChild(el);el.querySelector('select.country').value=d[`cob`]||'IN';
+  Object.entries(d).forEach(([n,v])=>{const i=el.querySelector(`[name=f${k}_${n}]`);if(i)i.value=v});
+  el.querySelector('.rm').onclick=()=>{el.remove();save()};return el};
+ $('#addfam').onclick=()=>{addFam().querySelector('select').focus();save()};
+ /* draft save / restore (files are never stored) */
+ const data=()=>{const o={};[...af.elements].forEach(i=>{if(!i.name||i.type=='file')return;if(i.type=='checkbox'){if(i.checked)(o[i.name]=o[i.name]||[]).push(i.value)}else o[i.name]=i.value});
+  o._fam=$$('.fam').map(f=>{const r={},k=f.dataset.k;f.querySelectorAll('[name]').forEach(i=>r[i.name.slice(`f${k}_`.length)]=i.value);return r});return o};
+ let st,done=0;const put=()=>{if(done)return;try{const o=data();o._step=cur;localStorage.setItem(KEY,JSON.stringify(o));$('#asaved').textContent='Draft saved on this device'}catch(e){}};const save=now=>{clearTimeout(st);now===1?put():st=setTimeout(put,400)};addEventListener('pagehide',put);
+ let saved=null;try{saved=JSON.parse(localStorage.getItem(KEY))}catch(e){}
+ if(saved){(saved._fam||[]).forEach(addFam);[...af.elements].forEach(i=>{if(!i.name||i.type=='file'||i.name.startsWith('f')&&/^f\d+_/.test(i.name))return;const v=saved[i.name];if(v==null)return;if(i.type=='checkbox')i.checked=[].concat(v).includes(i.value);else i.value=v});cur=Math.min(saved._step||0,N-1);$('#asaved').textContent='Draft restored'}
+ if(!$('#c_date').value)$('#c_date').value=new Date().toISOString().slice(0,10);
+ af.addEventListener('input',save);af.addEventListener('change',save);
+ /* validation */
+ const msg=$('.app .ok'),say=(t,bad)=>{msg.style.display=t?'block':'none';msg.style.color=bad?'var(--acc)':'';msg.innerHTML=t};
+ const age=d=>{const b=new Date(d),n=new Date();let a=n.getFullYear()-b.getFullYear();if(n<new Date(n.getFullYear(),b.getMonth(),b.getDate()))a--;return a};
+ const lab=i=>(af.querySelector(`label[for="${i.id}"]`)?.textContent||i.name).replace('(optional)','').trim();
+ const check=s=>{const st=steps[s];st.querySelectorAll('.bad').forEach(x=>{x.classList.remove('bad');x.removeAttribute('aria-invalid')});
+  const fail=(i,t)=>{i.classList.add('bad');i.setAttribute('aria-invalid','true');say(t,1);i.focus();return false};
+  for(const i of st.querySelectorAll('[required]')){if(i.type=='checkbox'?!i.checked:!i.value.trim())return fail(i,i.type=='checkbox'?'Please tick each confirmation to submit.':'Please complete: '+lab(i)+'.')}
+  for(const i of st.querySelectorAll('input[type=email]'))if(i.value&&!/^\S+@\S+\.\S+$/.test(i.value))return fail(i,'Please enter a valid email address.');
+  for(const i of st.querySelectorAll('input[type=tel]'))if(i.value&&i.value.replace(/\D/g,'').length<7)return fail(i,'Please enter a phone number with country code.');
+  const today=new Date().toISOString().slice(0,10);
+  if(s==0&&age($('#a_dob').value)<18)return fail($('#a_dob'),'The principal applicant must be 18 or older.');
+  if(s==1){if($('#p_exp').value<=today)return fail($('#p_exp'),'Your passport has expired — renew it before filing.');if($('#p_issue').value>today)return fail($('#p_issue'),'Passport issue date cannot be in the future.');
+   if(($('#p_denied').value=='Yes'||$('#p_crim').value=='Yes')&&!$('#p_explain').value.trim())return fail($('#p_explain'),'Please explain the refusal, violation or record briefly.')}
+  if(s==2){const sp=$$('.fam select[id$=_rel]').filter(x=>x.value=='Spouse');if(sp.length>1)return fail(sp[1],'Only one spouse can be included.');
+   for(const f of $$('.fam')){const k=f.dataset.k,r=$(`#f${k}_rel`),d=$(`#f${k}_dob`);if(r.value.startsWith('Child')&&age(d.value)>=21)return fail(d,'Children must be under 21 to be included; counsel can check CSPA age-out protection.')}}
+  if(s==4&&!st.querySelector('input[name=s_src]:checked'))return fail(st.querySelector('input[name=s_src]'),'Please tick at least one source of funds.');
+  if(s==5)for(const i of st.querySelectorAll('input[type=file]'))for(const f of i.files)if(f.size>10*1024*1024)return fail(i,`${f.name} is larger than 10 MB.`);
+  say('');return true};
+ /* review */
+ const esc=t=>String(t).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+ const optText=i=>i.tagName=='SELECT'?(i.selectedOptions[0]?.textContent||''):i.value;
+ const review=()=>{$('#review').innerHTML=steps.slice(0,-1).map((st,s)=>{let rows=[];
+   if(s==2){rows=$$('.fam').map(f=>{const k=f.dataset.k;return[$(`#f${k}_rel`).value||'Family member',`${$(`#f${k}_first`).value} ${$(`#f${k}_last`).value} · born ${$(`#f${k}_dob`).value}`]});if(!rows.length)rows=[['Family','Applying alone']]}
+   else if(s==4){rows=[['Sources',$$('input[name=s_src]:checked').map(x=>x.value).join(', ')]]}
+   if(s!=2)st.querySelectorAll('input:not([type=checkbox]):not([type=file]),select,textarea').forEach(i=>{if(i.value)rows.push([lab(i),optText(i)])});
+   if(s==5)rows=[...st.querySelectorAll('input[type=file]')].map(i=>[lab(i),i.files.length?[...i.files].map(f=>f.name).join(', '):'Not uploaded — send later']);
+   return `<section><h3>${esc(pr[s].querySelector('em').textContent)}<button type="button" data-go="${s}">Edit</button></h3><dl>${rows.map(([a,b])=>`<dt>${esc(a)}</dt><dd>${esc(b)}</dd>`).join('')}</dl></section>`}).join('')};
+ $('#review').onclick=e=>{const b=e.target.closest('[data-go]');if(b)show(+b.dataset.go)};
+ const show=(s,init)=>{cur=s;steps.forEach((x,i)=>x.hidden=i!=s);pr.forEach((x,i)=>{x.className=i<s?'done':i==s?'now':'';i==s?x.setAttribute('aria-current','step'):x.removeAttribute('aria-current')});
+  $('#aprev').hidden=s==0;$('#anext').hidden=s==N-1;$('#asub').hidden=s!=N-1;if(s==N-1)review();say('');save(1);
+  if(init)return;const h=steps[s].querySelector('h2');if(h){h.tabIndex=-1;h.focus({preventScroll:true})}af.scrollIntoView({block:'start'})};
+ $('#anext').onclick=()=>{if(check(cur))show(cur+1)};$('#aprev').onclick=()=>show(cur-1);
+ af.addEventListener('submit',e=>{e.preventDefault();for(let s=0;s<N;s++)if(!check(s)){show(s);check(s);return}
+  const ref='GOEB5-'+new Date().toISOString().slice(2,10).replace(/-/g,'')+'-'+Math.random().toString(36).slice(2,6).toUpperCase();
+  done=1;clearTimeout(st);try{localStorage.removeItem(KEY)}catch(_){}
+  $('#asub').hidden=$('#aprev').hidden=true;$('#asaved').textContent='';
+  say(`<strong>Application received — reference ${ref}.</strong><br>An advisor will contact you within 2 working days. <a href="#" id="aprint">Print or save a copy</a>.<br><span class="note">This preview does not send data yet — connect the form to your CRM or email before going live.</span>`);
+  $('#aprint').onclick=ev=>{ev.preventDefault();print()}});
+ show(cur,1);$('#asaved').textContent=saved?'Draft restored':''}
+
 /* forms — validated in the page; no data leaves the browser until a backend is connected */
 try{const p=sessionStorage.getItem('goeb5project');if(p&&$('#m'))$('#m').value='I would like the brochure for '+p+'.'}catch(e){}
 $$('form[data-form]').forEach(f=>f.addEventListener('submit',e=>{e.preventDefault();const ok=f.querySelector('.ok');ok.style.display='block';
