@@ -1,3 +1,10 @@
 spa/
 __pycache__/
 .DS_Store
+node_modules/
+public/
+.vercel/
+.env
+app/.env
+app/data/
+spa/

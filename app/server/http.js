@@ -1,15 +1,22 @@
-/** Small HTTP helpers: rate limiting, validation, errors. */
+/** Small HTTP helpers: rate limiting (stored in Postgres, so it holds across serverless instances), validation, errors. */
 export class HttpError extends Error { constructor(status, message, extra) { super(message); this.status = status; this.extra = extra; } }
 
-/** In-memory fixed-window rate limit per IP and key. Enough for one server; use a shared store if you run several. */
-export function rateLimit({ key, limit, windowMs }) {
-  const hits = new Map();
-  setInterval(() => { const now = Date.now(); for (const [k, v] of hits) if (v.reset < now) hits.delete(k); }, windowMs).unref();
-  return (req, res, next) => {
-    const k = `${key}:${req.ip}`; const now = Date.now();
-    let h = hits.get(k); if (!h || h.reset < now) { h = { n: 0, reset: now + windowMs }; hits.set(k, h); }
-    if (++h.n > limit) { res.set('Retry-After', String(Math.ceil((h.reset - now) / 1000))); return res.status(429).json({ statusCode: 429, message: 'Too many requests. Please wait a minute and try again.' }); }
-    next();
+/** Fixed-window rate limit per client IP and key. */
+export function rateLimit(db, { key, limit, windowMs }) {
+  return async (req, res, next) => {
+    try {
+      const k = `${key}:${req.ip}`;
+      const r = await db.one(`insert into rate_hits (key, n, reset_at) values (?, 1, now() + ?::int * interval '1 millisecond')
+        on conflict (key) do update set n = case when rate_hits.reset_at < now() then 1 else rate_hits.n + 1 end,
+          reset_at = case when rate_hits.reset_at < now() then excluded.reset_at else rate_hits.reset_at end
+        returning n, reset_at`, k, windowMs);
+      if (Math.random() < 0.02) db.run("delete from rate_hits where reset_at < now() - interval '1 hour'").catch(() => {});
+      if (r.n > (typeof limit === 'function' ? limit() : limit)) {
+        res.set('Retry-After', String(Math.max(1, Math.ceil((new Date(r.reset_at) - Date.now()) / 1000))));
+        return res.status(429).json({ statusCode: 429, message: 'Too many requests. Please wait a minute and try again.' });
+      }
+      next();
+    } catch (e) { next(e); }
   };
 }
 

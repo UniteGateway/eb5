@@ -1,7 +1,10 @@
-# Only the static website is published on Vercel. Never publish the CRM server code, build scripts or sources.
-app/
+# Uploaded to Vercel: website pages, assets/, img/, app/crm, app/server, app/scripts, api/, package files.
+# Only public/ (built by `npm run build`) is served as static files; api/index.js runs the server code.
+app/test/
+app/data/
+app/.env
 src/
 spa/
 build.py
-*.md
-.gitignore
+public/
+node_modules/

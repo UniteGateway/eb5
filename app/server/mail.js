@@ -1,7 +1,7 @@
 /**
- * Email through an outbox table. Every message is stored first, then delivered over SMTP when SMTP_URL is set.
- * Failures stay `pending` and are retried every minute (5 attempts). Without SMTP the messages stay in the outbox
- * (status `not_configured`) and can be read in CRM → Settings → Email outbox.
+ * Email through an outbox table. Every message is stored first, then delivered over SMTP at once when SMTP_URL is set.
+ * Failures stay `pending` and are retried by retryMail() (every minute on a normal server; by Vercel Cron on Vercel),
+ * up to 5 attempts. Without SMTP the messages stay in the outbox (`not_configured`) — see CRM → Settings.
  */
 import nodemailer from 'nodemailer';
 import { config } from './config.js';
@@ -13,27 +13,31 @@ const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 export async function sendMail(db, to, subject, body) {
   if (!to || !EMAIL.test(to)) return null;
   const status = transporter() ? 'pending' : 'not_configured';
-  const { lastInsertRowid: id } = db.prepare('insert into outbox (recipient, subject, body, status) values (?, ?, ?, ?)').run(to, subject, body, status);
-  if (status === 'pending') await deliver(db, Number(id));
-  return Number(id);
+  const { id } = await db.run('insert into outbox (recipient, subject, body, status) values (?, ?, ?, ?) returning id', to, subject, body, status);
+  if (status === 'pending') await deliver(db, id);
+  return id;
 }
 
 async function deliver(db, id) {
-  const m = db.prepare('select * from outbox where id = ?').get(id);
+  const m = await db.one('select * from outbox where id = ?', id);
   if (!m || m.status !== 'pending' || !transporter()) return;
   try {
     await transporter().sendMail({ from: config.mailFrom, to: m.recipient, subject: m.subject, text: m.body });
-    db.prepare("update outbox set status = 'sent', sent_at = datetime('now'), attempts = attempts + 1, error = null where id = ?").run(id);
+    await db.run("update outbox set status = 'sent', sent_at = now(), attempts = attempts + 1, error = null where id = ?", id);
   } catch (e) {
     const attempts = m.attempts + 1;
-    db.prepare('update outbox set attempts = ?, status = ?, error = ? where id = ?').run(attempts, attempts >= 5 ? 'failed' : 'pending', String(e.message).slice(0, 300), id);
+    await db.run('update outbox set attempts = ?, status = ?, error = ? where id = ?', attempts, attempts >= 5 ? 'failed' : 'pending', String(e.message).slice(0, 300), id);
   }
 }
 
+export async function retryMail(db) {
+  let n = 0;
+  for (const { id } of await db.all("select id from outbox where status = 'pending' order by id limit 50")) { await deliver(db, id); n++; }
+  return n;
+}
+
 export function startMailRetry(db) {
-  const t = setInterval(async () => {
-    for (const { id } of db.prepare("select id from outbox where status = 'pending' order by id limit 50").all()) await deliver(db, id);
-  }, 60_000);
+  const t = setInterval(() => retryMail(db).catch((e) => console.error('[goeb5] mail retry failed:', e.message)), 60_000);
   t.unref();
   return t;
 }

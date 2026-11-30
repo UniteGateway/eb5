@@ -8,7 +8,7 @@ Home · About Unite Group · Why USA · EB-5 Program · Texas Solar Project · I
 
 ## Standalone application and CRM (no COLLABIZ needed)
 
-`app/` is a self-contained Node.js server. It hosts this website, the online application and a staff CRM at `/crm`: leads pipeline, applications, consultations, tasks, reports, team roles and two-step sign-in. Every enquiry is sent to **info@goeb5.com**. See [`app/README.md`](app/README.md) to run it, set up email and go live. The same forms also work with the GO EB5 module inside COLLABIZ.
+`app/` holds a standalone GO EB5 CRM. It covers the online application, the leads pipeline, consultations, tasks, reports, team roles and two-step sign-in. It runs on **Vercel**, using `api/index.js` with Postgres, or on any Node server. Every enquiry is sent to **info@goeb5.com**. See [`app/README.md`](app/README.md) for the Vercel steps, email setup and local runs. The same forms also work with the GO EB5 module inside COLLABIZ.
 
 ## Structure
 
@@ -20,7 +20,9 @@ assets/site.js  shared features: projects, country flags, calculator,
 img/            logo and photos (Unsplash License)
 src/home-v2.html approved home-page content the build preserves
 build.py        generates every page from shared header/footer
-app/            standalone server: public API, CRM (/crm), email to info@goeb5.com
+app/            CRM and API server code, CRM screens (app/crm), tests
+api/index.js    Vercel serverless entry point
+vercel.json     Vercel build, routes, headers and daily email-retry job
 ```
 
 ## Editing
@@ -42,4 +44,7 @@ app/            standalone server: public API, CRM (/crm), email to info@goeb5.c
 
 ## Deploy
 
+**Vercel (website + CRM):** follow [`app/README.md`](app/README.md#deploy-on-vercel). The build creates `public/` (site + `/crm`), and `/api/*` runs on one serverless function with Postgres.
+
+**Static only (no CRM):** forms then ask visitors to email info@goeb5.com.
 Upload all `.html` files plus the `assets/` and `img/` folders to the web root for goeb5.in (any static host: cPanel, Netlify, Vercel, GitHub Pages).
