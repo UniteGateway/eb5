@@ -28,7 +28,8 @@ build.py        generates every page from shared header/footer
 
 ## Before going live
 
-- **Forms** validate in the browser but do not send data. Connect them to an email service or CRM.
+- **Forms** are checked in the browser and sent to the GO EB5 CRM in COLLABIZ, which records each one as a protected lead and emails a short notice to **info@goeb5.com**. To switch sending on, set `window.GOEB5_API` at the top of `assets/site.js` to the CRM API address (for example `https://<collabiz-host>/api/v1`) and add this site's address to the CRM's `CORS_ORIGINS`. Until then, forms ask visitors to email info@goeb5.com.
+- **Online application** (`apply.html`) matches the CRM's Preliminary Consultancy Application (sections A–J). It asks for no passport numbers or documents; those are collected later in the secure client portal.
 - **Social profiles:** paste profile URLs into `window.SOCIAL` in `assets/site.js`; icons then open those pages.
 - **Investor portal** is a placeholder until a backend (auth, database, document room) is built.
 - **Legal pages** are drafts for review by counsel.

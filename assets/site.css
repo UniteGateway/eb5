@@ -331,11 +331,6 @@ nav .wrap{max-width:1320px}
 .checks label,.tick{display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:15px;margin:0;padding:10px 12px;border-radius:12px;background:var(--bg)}
 .tick{background:transparent;padding:6px 0;margin-top:10px}
 .checks input,.tick input{width:20px;min-height:20px;margin-top:2px;flex:none}
-.fam{position:relative;background:var(--bg);border-radius:20px;padding:6px 18px 18px;margin-bottom:12px}
-.fam h3{margin:12px 0 0;font-size:17px}
-.fam .rm{position:absolute;top:12px;right:12px;background:none;border:0;color:var(--acc);font:inherit;font-size:14px;cursor:pointer;padding:6px}
-.up{padding:4px 0 8px;border-bottom:1px solid var(--line)}
-.up input[type=file]{padding:9px;background:var(--bg)}
 .review{display:grid;gap:12px}
 .review section{background:var(--bg);border-radius:20px;padding:14px 18px}
 .review h3{display:flex;justify-content:space-between;align-items:center;font-size:17px;margin:0 0 8px}
@@ -350,3 +345,18 @@ nav .wrap{max-width:1320px}
 @media print{nav,.top,footer,.float,.phead,.appwrap aside,.prog,.appnav{display:none!important}.app .step{display:block!important}}
 .app [hidden]{display:none!important}
 .app h2[tabindex]:focus{outline:none}
+/* application v2: CRM-aligned form */
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
+.apphead{display:flex;align-items:center;gap:16px;flex-wrap:wrap;margin:-4px 0 18px}
+.apphead img{height:56px;width:auto;background:#fff;border-radius:10px;padding:4px 8px}
+.apphead div{display:flex;flex-direction:column}.apphead b{font:600 18px var(--sf,Outfit,sans-serif)}.apphead span{font-size:13px;color:var(--mute)}
+.q2{display:flex;justify-content:space-between;align-items:center;gap:10px 16px;flex-wrap:wrap;padding:12px 0;border-bottom:1px solid var(--line)}
+.q2>span{flex:1 1 260px;font-size:15px}
+.q2 .yn{display:flex;gap:8px}
+.q2 .yn label{display:flex;align-items:center;gap:6px;margin:0;font-weight:500;padding:8px 14px;border-radius:999px;background:var(--bg);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer}
+.q2 .yn label:has(input:checked){box-shadow:inset 0 0 0 2px var(--acc)}
+.q2 .yn input{width:18px;min-height:18px;margin:0}
+.q2.bad .yn label,.checks.bad label{box-shadow:inset 0 0 0 1.5px var(--acc)}
+.terms{background:var(--bg);border-radius:20px;padding:14px 18px;margin-top:14px;font-size:14px;color:var(--mute)}
+.terms h3{font-size:16px;color:var(--ink);margin:0 0 6px}.terms ol{margin:0;padding-left:20px}
+.tick a{color:var(--acc)}

@@ -95,6 +95,7 @@ body = body.replace('<form id="cform" class="panel" novalidate>','<form id="cfor
 body = body.replace('<input id="n" required autocomplete="name">','<input id="n" required autocomplete="name">')
 body = body.replace('<select id="c"></select>','<select id="c" class="country"></select>')
 body = body.replace('<input type="checkbox" id="consent"','<input type="checkbox" id="consent" required')
+body = body.replace('<div class="ok" id="ok"></div>','<div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Leave empty"></div><div class="ok" id="ok" role="status" aria-live="polite"></div>')
 body = body.replace('<label style="display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px">','<label for="consent" style="display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px">')
 home_add = f'''
 <section class="band alt" id="featured"><div class="wrap split">
@@ -231,7 +232,7 @@ pages['texas-solar.html'] = ('Texas Solar Project','Proposed 112-acre solar and 
  <div><h2>Important to know</h2>
  <div class="warn"><p>The 112-acre property does not automatically qualify for the reduced $800,000 amount or a rural / TEA designation. Eligibility, the job-creation model, regional-center sponsorship, land rights and the offering structure must be independently verified before any offering is made.</p><p style="margin:0">No investment is being accepted for this project today. Investment capital is at risk, and returns and immigration approvals are not guaranteed. Securities are offered only through lawful channels and formal offering documents.</p></div>
  <h3 style="margin-top:24px">Get project updates</h3>
- <form class="panel" data-form="Project update request" novalidate><label for="tn">Full name</label><input id="tn" required autocomplete="name"><label for="te">Email</label><input id="te" type="email" required autocomplete="email"><label for="tc">Country</label><select id="tc" class="country"></select><button class="btn" style="width:100%;margin-top:14px">Notify me</button><div class="ok"></div></form></div>
+ <form class="panel" data-form="Project update request" data-kind="project_updates" novalidate><label for="tn">Full name</label><input id="tn" required autocomplete="name"><label for="te">Email</label><input id="te" type="email" required autocomplete="email"><label for="tc">Country</label><select id="tc" class="country"></select><label for="tconsent" class="tick" style="margin-top:12px"><input type="checkbox" id="tconsent" required> I agree to be contacted by GO EB5 by email, call or WhatsApp. <a href="privacy.html">Privacy</a></label><button class="btn" style="width:100%;margin-top:14px">Notify me</button><div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Leave empty"></div><div class="ok" role="status" aria-live="polite"></div></form></div>
 </div></section>''' + CTA)
 
 # ---------- OPPORTUNITIES ----------
@@ -307,7 +308,7 @@ pages['faq.html'] = ('FAQ & Resources','EB-5 questions, brochures and official U
  <a href="https://egov.uscis.gov/processing-times/">USCIS processing times<span>uscis.gov</span></a>
  <a href="https://www.sec.gov/resources-for-investors/investor-alerts-bulletins/investor-alerts-ia_immigrant">SEC investor alert on EB-5<span>sec.gov</span></a></div>
  <h3 style="margin-top:24px">Request the GoEB5 brochure</h3>
- <form class="panel" data-form="Brochure request" novalidate><label for="fn">Full name</label><input id="fn" required><label for="fe">Email</label><input id="fe" type="email" required><button class="btn" style="width:100%;margin-top:14px">Send me the brochure</button><div class="ok"></div></form></div>
+ <form class="panel" data-form="Brochure request" data-kind="brochure" novalidate><label for="fn">Full name</label><input id="fn" required autocomplete="name"><label for="fe">Email</label><input id="fe" type="email" required autocomplete="email"><label for="fc">Country</label><select id="fc" class="country"></select><label for="fconsent" class="tick" style="margin-top:12px"><input type="checkbox" id="fconsent" required> I agree to be contacted by GO EB5 by email, call or WhatsApp. <a href="privacy.html">Privacy</a></label><button class="btn" style="width:100%;margin-top:14px">Send me the brochure</button><div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Leave empty"></div><div class="ok" role="status" aria-live="polite"></div></form></div>
 </div></section>''' + CTA)
 
 # ---------- PORTAL ----------
@@ -318,7 +319,7 @@ pages['portal.html'] = ('Investor Portal','Secure investor portal and data room 
  <label for="pe">Email</label><input id="pe" type="email" disabled placeholder="Available at launch"><label for="pp">Password</label><input id="pp" type="password" disabled>
  <button class="btn" disabled style="width:100%;margin-top:14px;opacity:.5">Sign in</button>
  <h3 style="margin-top:28px">Register for early access</h3>
- <form data-form="Portal registration" novalidate><label for="rn">Full name</label><input id="rn" required><label for="re">Email</label><input id="re" type="email" required><label for="rc">Country</label><select id="rc" class="country"></select><button class="btn navy" style="width:100%;margin-top:14px">Register interest</button><div class="ok"></div></form></div>
+ <form data-form="Portal registration" data-kind="portal_interest" novalidate><label for="rn">Full name</label><input id="rn" required autocomplete="name"><label for="re">Email</label><input id="re" type="email" required autocomplete="email"><label for="rc">Country</label><select id="rc" class="country"></select><label for="rconsent" class="tick" style="margin-top:12px"><input type="checkbox" id="rconsent" required> I agree to be contacted by GO EB5 by email, call or WhatsApp. <a href="privacy.html">Privacy</a></label><button class="btn navy" style="width:100%;margin-top:14px">Register interest</button><div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Leave empty"></div><div class="ok" role="status" aria-live="polite"></div></form></div>
  <div><h2>What's inside</h2>
  {''.join(f'<div class="lock"><div><b>{a}</b><br><span>{b}</span></div><span class="st">Locked</span></div>' for a,b in [('Private placement memorandum','Offering terms, risks and subscription documents.'),('Financial model','Project budget, revenue assumptions and exit plan.'),('Due diligence','Land title, permits, interconnection and EPC contracts.'),('Economic report','Job-creation analysis for I-526E and I-829.'),('Progress dashboard','Verified milestones, construction photos and jobs created.'),('My case','Petition status, documents uploaded and consultation history.')])}
  </div>
@@ -339,7 +340,7 @@ pages['contact.html'] = ('Contact / Apply','Book an EB-5 consultation and prequa
   <label for="bdate">Date</label><input id="bdate" type="date"><input id="btime" type="hidden"><div class="slots" id="slots"></div>
   <label for="m">Message</label><textarea id="m" rows="3"></textarea>
   <label for="consent" style="display:flex;gap:10px;align-items:flex-start;font-weight:400;font-size:14px"><input type="checkbox" id="consent" required style="width:20px;min-height:20px;margin-top:2px"> I agree to be contacted by call, WhatsApp or email.</label>
-  <button class="btn" type="submit" style="width:100%;margin-top:12px">Confirm consultation</button><div class="ok"></div>
+  <button class="btn" type="submit" style="width:100%;margin-top:12px">Confirm consultation</button><div class="hp" aria-hidden="true"><input name="website" tabindex="-1" autocomplete="off" aria-label="Leave empty"></div><div class="ok" role="status" aria-live="polite"></div>
  </form>
  <div><h2>Other ways to reach us</h2>
   <div class="lock"><div><b>Ready to apply?</b><br><span>Complete the full <a href="apply.html">online application</a> — about 15 minutes.</span></div></div>
@@ -393,75 +394,84 @@ legal('disclaimer.html','Investment Disclaimer','hero','Important information ab
  ('Securities law',['Offerings are made only through lawful channels and formal documentation. Read the SEC investor alert on EB-5 offerings before investing.'])])
 
 # ---------- ONLINE APPLICATION ----------
-def fld(id, label, typ='text', req=True, extra=''):
+# Mirrors the GO EB5 Preliminary Consultancy Application in the COLLABIZ CRM (Eb5PublicApplicationSchema, sections A–J).
+# Field names are the schema paths, so the form posts straight to POST /eb5/public/applications.
+def fld(name, label, typ='text', req=True, extra='', hint=''):
+    id = name.replace('.', '_')
     r = ' required' if req else ''
     lab = label + ('' if req else ' <span class="opt">(optional)</span>')
-    if typ == 'textarea': inp = f'<textarea id="{id}" name="{id}" rows="3"{r}{extra}></textarea>'
-    elif typ.startswith('select:'): inp = f'<select id="{id}" name="{id}"{r}{extra}><option value="">Select…</option>' + ''.join(f'<option>{o}</option>' for o in typ[7:].split('|')) + '</select>'
-    elif typ == 'country': inp = f'<select id="{id}" name="{id}" class="country"{r}{extra}></select>'
-    else: inp = f'<input id="{id}" name="{id}" type="{typ}"{r}{extra}>'
-    return f'<div><label for="{id}">{lab}</label>{inp}</div>'
+    if typ == 'textarea': inp = f'<textarea id="{id}" name="{name}" rows="3"{r}{extra}></textarea>'
+    elif typ.startswith('select:'): inp = f'<select id="{id}" name="{name}"{r}{extra}><option value="">Select…</option>' + ''.join(f'<option>{o}</option>' for o in typ[7:].split('|')) + '</select>'
+    elif typ == 'country': inp = f'<select id="{id}" name="{name}" class="country"{r}{extra}></select>'
+    else: inp = f'<input id="{id}" name="{name}" type="{typ}"{r}{extra}>'
+    h = f'<span class="note">{hint}</span>' if hint else ''
+    return f'<div><label for="{id}">{lab}</label>{inp}{h}</div>'
 def row(*f): return '<div class="row2">' + ''.join(f) + '</div>'
-STEPS = ['Applicant','Passport & status','Family','Investment','Source of funds','Documents','Review & submit']
+def checks(name, opts, legend):
+    return f'<fieldset class="checks" data-group="{name}"><legend class="sr">{legend}</legend>' + ''.join(f'<label><input type="checkbox" name="{name}" value="{o}"> {o}</label>' for o in opts) + '</fieldset>'
+def yn(name, label):
+    id = name.replace('.', '_')
+    return f'<div class="q2"><span id="{id}_l">{label}</span><div class="yn" role="radiogroup" aria-labelledby="{id}_l"><label><input type="radio" name="{name}" value="yes" required> Yes</label><label><input type="radio" name="{name}" value="no"> No</label></div></div>'
+OBJECTIVES = ['U.S. permanent residency through EB-5', "Children's education in the USA", 'Family relocation', 'Business establishment in USA', 'U.S. investment opportunities', 'Renewable energy investment', 'Federal programs / business incentives', 'Other']
+SOURCES = ['Business income', 'Personal savings', 'Property sale', 'Investment proceeds', 'Gift / inheritance', 'Borrowed funds', 'Other']
+TERMS = ['This application is a preliminary enquiry, not a binding engagement, investment subscription or immigration petition.',
+  'Eligibility, project selection and immigration filings require independent professional assessment. No visa approval, timeline, investment return or capital repayment is guaranteed. EB-5 capital is at risk.',
+  'Information will be handled confidentially under applicable privacy requirements. Do not attach passport copies or financial records at this stage. Additional services and third-party costs require prior approval.',
+  'I confirm that my information is accurate to the best of my knowledge and understand the above conditions.']
+STEPS = ['Personal','Professional','Family','Goals & funds','History & meeting','Review & sign']
 app_steps = [
- # 1 applicant
- '<h2>Principal applicant</h2><p class="note">Enter your name exactly as it appears in your passport.</p>'
- + row(fld('a_first','First / given name',extra=' autocomplete="given-name"'), fld('a_last','Last / family name',extra=' autocomplete="family-name"'))
- + row(fld('a_dob','Date of birth','date'), fld('a_gender','Gender','select:Female|Male|Other / prefer not to say'))
- + row(fld('a_cob','Country of birth','country'), fld('a_cit','Country of citizenship','country'))
- + row(fld('a_email','Email','email',extra=' autocomplete="email"'), fld('a_phone','Phone / WhatsApp','tel',extra=' autocomplete="tel"'))
- + fld('a_addr','Residential address','textarea',extra=' autocomplete="street-address"')
- + row(fld('a_res','Country of residence','country'), fld('a_occ','Occupation'))
- + row(fld('a_marital','Marital status','select:Single|Married|Divorced|Widowed'), fld('a_lang','Preferred language','select:English|Hindi|Telugu')),
- # 2 passport & status
- '<h2>Passport &amp; immigration status</h2>'
- + row(fld('p_no','Passport number'), fld('p_country','Issuing country','country'))
- + row(fld('p_issue','Issue date','date'), fld('p_exp','Expiry date','date'))
- + row(fld('p_inus','Are you currently in the US?','select:No|Yes — H-1B|Yes — F-1 / OPT|Yes — L-1|Yes — other status'), fld('p_status_exp','Current US status expiry','date',req=False))
- + row(fld('p_denied','Any prior US visa refusal or immigration violation?','select:No|Yes'), fld('p_crim','Any criminal record in any country?','select:No|Yes'))
- + fld('p_explain','If you answered yes to either question, explain briefly','textarea',req=False)
- + fld('p_process','Preferred processing route','select:Consular processing at a US embassy / consulate|Adjustment of status inside the US|Not sure — advise me'),
- # 3 family
- '<h2>Family members applying with you</h2><p class="lede">Your spouse and unmarried children under 21 can receive green cards with you.</p><div id="fam"></div><button type="button" class="btn ghost" id="addfam">+ Add family member</button><p class="note" style="margin-top:12px">Leave this empty if you are applying alone. A child turning 21 before approval may still qualify under the Child Status Protection Act; counsel will confirm.</p>',
- # 4 investment
- '<h2>Investment preferences</h2>'
- + row(fld('i_project','Project of interest','select:Unite Texas Solar — McAllen area|Other solar projects|Infrastructure projects|Not sure — advise me'), fld('i_type','Investment route','select:Regional center (indirect)|Direct investment|Not sure'))
- + row(fld('i_amt','Intended investment (USD)','select:$800,000 (TEA / infrastructure)|$1,050,000 (standard)|Updated 2027 amount|Not sure'), fld('i_ready','Funds availability','select:Available now|Within 6 months|6–12 months|More than 12 months'))
- + row(fld('i_timeline','Target filing timeline','select:Before 1 Jan 2027|During 2027|Flexible'), fld('i_ref','How did you hear about us?','select:Search|Social media|Friend or family|Migration agent / CA|Event or seminar|Other',req=False))
- + fld('i_agent','Referring agent or attorney (if any)',req=False),
- # 5 source of funds
- '<h2>Source of funds</h2><p class="lede">USCIS requires a documented, lawful path for every dollar invested. Tick all sources that apply.</p>'
- + '<fieldset class="checks" id="sof"><legend class="sr">Sources of funds</legend>' + ''.join(f'<label><input type="checkbox" name="s_src" value="{s}"> {s}</label>' for s in ['Salary / employment savings','Business income or profits','Sale of property','Sale of shares / investments','Gift from family','Loan secured against own assets','Inheritance','Other']) + '</fieldset>'
- + row(fld('s_networth','Approximate family net worth (USD)','select:Under $1.5M|$1.5M – $3M|$3M – $5M|Over $5M'), fld('s_remit','Remittance route','select:LRS (India) — individual|LRS — multiple family members|Funds already outside India|Not sure'))
- + fld('s_desc','Describe how the funds were earned','textarea'),
- # 6 documents
- '<h2>Supporting documents</h2><p class="lede">Upload what you have now — PDF or images. You can send the rest later through your advisor.</p>'
- + ''.join(f'<div class="up"><label for="{i}">{t}</label><input id="{i}" name="{i}" type="file" accept=".pdf,image/*"{" multiple" if m else ""}><span class="note">{n}</span></div>' for i,t,n,m in [
-   ('d_pass','Passport (bio page)','Principal applicant; family copies can be added later.',0),
-   ('d_photo','Passport-style photo','White background, taken within the last 6 months.',0),
-   ('d_itr','Income tax returns','Last 5 years, if available.',1),
-   ('d_bank','Bank statements','Accounts that will fund the investment.',1),
-   ('d_sof','Source-of-funds evidence','Sale deeds, gift deeds, loan papers, business financials.',1),
-   ('d_civil','Marriage / birth certificates','For each family member applying.',1)])
- + '<p class="note">Files stay on your device in this preview. Maximum 10 MB per file.</p>',
- # 7 review
- '<h2>Review &amp; submit</h2><div id="review" class="review"></div>'
- + '<label class="tick"><input type="checkbox" id="c_true" required> I confirm the information I have provided is true and complete to the best of my knowledge.</label>'
- + '<label class="tick"><input type="checkbox" id="c_risk" required> I understand EB-5 capital is at risk, returns and immigration approval are not guaranteed, and this application is not an offer to buy securities.</label>'
- + '<label class="tick"><input type="checkbox" id="c_contact" required> I agree to be contacted by call, WhatsApp or email and to the <a href="privacy.html">Privacy Policy</a>.</label>'
- + row(fld('c_sign','Type your full name as signature'), fld('c_date','Date','date')),
+ '<h2>A · Personal information</h2><p class="note">Enter your name exactly as it appears in your passport.</p>'
+ + fld('fullName','Full name (as per passport)',extra=' autocomplete="name" minlength="3"')
+ + row(fld('personal.dateOfBirth','Date of birth','date'), fld('personal.nationality','Nationality','country'))
+ + row(fld('personal.countryOfResidence','Country of residence','country'), fld('personal.cityState','City / State',extra=' autocomplete="address-level2"'))
+ + fld('personal.residentialAddress','Residential address','textarea',extra=' autocomplete="street-address"')
+ + row(fld('personal.mobile','Mobile / WhatsApp (with country code)','tel',extra=' autocomplete="tel" placeholder="+91 98765 43210"'), fld('personal.email','Email','email',extra=' autocomplete="email"')),
+ '<h2>B · Professional profile</h2>'
+ + row(fld('professional.occupation','Occupation'), fld('professional.designation','Designation',req=False))
+ + row(fld('professional.companyName','Company name',req=False), fld('professional.natureOfBusiness','Nature of business',req=False))
+ + row(fld('professional.annualIncomeRange','Annual income range','select:Below $100,000|$100,000 – $250,000|$250,000 – $500,000|Above $500,000|Prefer to discuss',req=False),
+       fld('professional.netWorth','Approximate net worth','select:Below $1.5M|$1.5M – $3M|$3M – $5M|Above $5M|Prefer to discuss',req=False)),
+ '<h2>C · Family</h2><p class="lede">Your spouse and unmarried children under 21 can receive green cards with you.</p>'
+ + row(fld('family.maritalStatus','Marital status','select:Single|Married|Other'), fld('family.spouseName','Spouse name',req=False))
+ + row(fld('family.numberOfChildren','Number of children','number',extra=' min="0" max="15" step="1" inputmode="numeric" value="0"'), fld('family.childrenAges','Children\'s ages',req=False,extra=' placeholder="e.g. 8, 14"'))
+ + fld('family.familyMembersProposed','Family members proposed to apply with you',req=False,extra=' placeholder="e.g. Spouse and two children"'),
+ '<h2>D · Purpose &amp; E · Investment readiness</h2><p class="lede">What do you want to achieve? Tick all that apply.</p>'
+ + checks('purpose.objectives', OBJECTIVES, 'Objectives')
+ + fld('purpose.otherObjectives','Anything else about your goals','textarea',req=False)
+ + row(fld('readiness.budgetBand','Investment budget','select:Below $800,000|$800,000 - $1,049,999|$1,050,000 and above|Require financial planning'),
+       fld('readiness.timeline','When would you like to start?','select:Immediate|Within 3 months|Within 6 months|Within 12 months|Exploring opportunities'))
+ + '<p class="lede" style="margin-top:16px">Where will the funds come from? Tick all that apply.</p>'
+ + checks('readiness.sourceOfFunds', SOURCES, 'Sources of funds')
+ + fld('readiness.otherSourceComments','Comments on source of funds','textarea',req=False,hint='Describe briefly. Please do not upload bank statements or financial records here.'),
+ '<h2>F · Immigration history</h2>'
+ + yn('history.visitedUsa','Have you previously visited the USA?') + yn('history.holdsUsVisa','Do you currently hold a U.S. visa?')
+ + yn('history.appliedPermanentResidency','Have you previously applied for U.S. permanent residency?') + yn('history.visaRefusal','Have you had a U.S. visa refusal?')
+ + yn('history.workingWithOther','Are you currently working with another consultant or attorney?')
+ + row(fld('history.currentVisaCategory','Current U.S. visa category',req=False,extra=' placeholder="e.g. B1/B2, H-1B"'), fld('history.existingConsultant','Existing consultant or attorney',req=False))
+ + '<h2 style="margin-top:28px">G · Consultation preferences</h2>'
+ + row(fld('preferences.meetingMode','Preferred meeting','select:Video call|Telephone|In person'), fld('preferences.preferredDateTime','Preferred date and time',req=False,extra=' placeholder="e.g. Weekdays after 6pm IST"'))
+ + fld('preferences.referralSource','How did you hear about GO EB5?',req=False),
+ '<h2>H–J · Review, declaration &amp; signature</h2><div id="review" class="review"></div>'
+ + '<div class="terms"><h3>Important terms</h3><ol>' + ''.join(f'<li>{t}</li>' for t in TERMS) + '</ol></div>'
+ + '<label class="tick"><input type="checkbox" name="consents.preliminaryAssessment" required> I request a preliminary assessment and understand this is not an engagement, investment subscription or immigration petition.</label>'
+ + '<label class="tick"><input type="checkbox" name="consents.authorizeContact" required> I authorise GO EB5 (CITRUS360 LLC) to contact me by phone, WhatsApp or email and to handle my information under the <a href="privacy.html">Privacy Policy</a>.</label>'
+ + '<label class="tick"><input type="checkbox" name="consents.finalizeFeesBeforePaidServices" required> I understand that fees and services will be agreed in writing before any paid service starts.</label>'
+ + row(fld('signature','Signature — type your full name'), fld('datePlace','Date and place',extra=' placeholder="e.g. 30 Nov 2026, Hyderabad"'))
+ + '<div class="hp" aria-hidden="true"><label for="website">Leave this empty</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>',
 ]
 app_form = ('<form id="appform" class="panel app" novalidate>'
+ + '<div class="apphead"><img src="img/logo.png" alt="GO EB5 — U.S. Investor Visa Program" width="180" height="60"><div><b>Preliminary Consultancy Application</b><span>CITRUS360 LLC · Private &amp; confidential</span></div></div>'
  + '<ol class="prog" aria-label="Application steps">' + ''.join(f'<li data-i="{i}"><span>{i+1}</span><em>{s}</em></li>' for i,s in enumerate(STEPS)) + '</ol>'
  + ''.join(f'<fieldset class="step" data-step="{i}"{"" if i==0 else " hidden"}><legend class="sr">Step {i+1}: {STEPS[i]}</legend>{s}</fieldset>' for i,s in enumerate(app_steps))
  + '<div class="ok" role="status" aria-live="polite"></div>'
  + '<div class="appnav"><button type="button" class="btn ghost" id="aprev" hidden>Back</button><span class="note" id="asaved"></span><button type="button" class="btn" id="anext">Continue</button><button type="submit" class="btn" id="asub" hidden>Submit application</button></div>'
  + '</form>')
-pages['apply.html'] = ('Online Application','Apply online for the GoEB5 EB-5 investor program — applicant, family, investment and source-of-funds details.', phead('plane','Apply online','EB-5 online application','Seven short steps, about 15 minutes. Your progress saves on this device, so you can come back and finish later.') + f'''
+pages['apply.html'] = ('Online Application','Apply online for a GO EB5 preliminary EB-5 consultation — personal, family, goals, funds and immigration history.', phead('plane','Apply online','EB-5 online application','Six short steps, about 10 minutes. Your progress saves on this device, so you can come back and finish later.') + f'''
 <section class="band"><div class="wrap appwrap">
  {app_form}
- <aside><div class="panel"><h3>What happens next</h3><ol class="lede" style="padding-left:20px;font-size:15px"><li>An advisor reviews your application within 2 working days.</li><li>We schedule a consultation to discuss projects and your source of funds.</li><li>Independent immigration counsel confirms eligibility before any investment.</li></ol></div>
- <div class="warn" style="margin-top:16px">Submitting this form does not commit you to invest and is not a USCIS filing. No investment is accepted until offering documents are final.</div>
+ <aside><div class="panel"><h3>What happens next</h3><ol class="lede" style="padding-left:20px;font-size:15px"><li>Your application reaches the GO EB5 team at <b>info@goeb5.com</b> and our CRM.</li><li>An advisor contacts you to arrange a consultation.</li><li>Independent immigration counsel assesses eligibility before any engagement.</li></ol></div>
+ <div class="panel" style="margin-top:16px"><h3>Please don't send documents yet</h3><p class="note" style="margin:0">Passport copies and financial records are collected later, only through your secure client portal after sign-in.</p></div>
+ <div class="warn" style="margin-top:16px">This is a preliminary enquiry. It is not a USCIS filing, an investment or a binding engagement. No visa approval, timeline or return is guaranteed.</div>
  <p class="note" style="margin-top:16px">Prefer to talk first? <a href="contact.html">Book a consultation</a>.</p></aside>
 </div></section>''')
 
