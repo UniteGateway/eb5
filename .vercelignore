@@ -1,0 +1,7 @@
+# Only the static website is published on Vercel. Never publish the CRM server code, build scripts or sources.
+app/
+src/
+spa/
+build.py
+*.md
+.gitignore
