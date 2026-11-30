@@ -5,7 +5,7 @@
    lead and emails a short notice to the team inbox (info@goeb5.com, set in CRM → GO EB5 → Settings).
    Set this to the CRM's API address, e.g. 'https://crm.goeb5.com/api/v1', and add this site's address to the CRM's
    CORS_ORIGINS. While it is empty, forms are checked but nothing is sent. */
-window.GOEB5_API = window.GOEB5_API || '';
+window.GOEB5_API = window.GOEB5_API || document.querySelector('meta[name="goeb5-api"]')?.content || ''; /* the GO EB5 app server (app/) adds this tag automatically */
 window.goSend = async (path, body) => {
   const base = (window.GOEB5_API || '').replace(/\/$/, '');
   if (!base) return { ok: false, error: 'Online sending is not switched on yet. Please email info@goeb5.com and we will reply.' };

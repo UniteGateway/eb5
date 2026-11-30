@@ -6,6 +6,10 @@ EB-5 US investor-visa website for GoEB5, powered by Unite Group, Inc. Static HTM
 
 Home · About Unite Group · Why USA · EB-5 Program · Texas Solar Project · Investments · Gallery · Process · Partners & Advisors · FAQ & Resources · Contact / Apply · Investor Portal · News & Insights · Social & Connect · Privacy Policy · Terms of Use · Investment Disclaimer · Sitemap
 
+## Standalone application and CRM (no COLLABIZ needed)
+
+`app/` is a self-contained Node.js server. It hosts this website, the online application and a staff CRM at `/crm`: leads pipeline, applications, consultations, tasks, reports, team roles and two-step sign-in. Every enquiry is sent to **info@goeb5.com**. See [`app/README.md`](app/README.md) to run it, set up email and go live. The same forms also work with the GO EB5 module inside COLLABIZ.
+
 ## Structure
 
 ```
@@ -16,6 +20,7 @@ assets/site.js  shared features: projects, country flags, calculator,
 img/            logo and photos (Unsplash License)
 src/home-v2.html approved home-page content the build preserves
 build.py        generates every page from shared header/footer
+app/            standalone server: public API, CRM (/crm), email to info@goeb5.com
 ```
 
 ## Editing
